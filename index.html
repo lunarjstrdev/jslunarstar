@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe4e9">
+
+    <title>i♡</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section id="passwordScreen" class="screen">
+
+        <div class="background">
+            <span class="star star1">☆</span>
+            <span class="star star2">✧</span>
+            <span class="star star3">ᯓ★</span>
+            <span class="star star4">͙͘͡★</span>
+            <span class="moon">⏾⋆.˚</span>
+        </div>
+
+        <span class="decor d1">♡</span>
+        <span class="decor d2">✮</span>
+        <span class="decor d3">❀</span>
+        <span class="decor d4"></span>
+
+        <div class="password-card" id="passwordCard">
+
+            <div class="password-decoration">♡</div>
+
+            <img
+                src="wrong.webp"
+                class="password-picture"
+                id="passwordPicture"
+                alt="Password reaction picture"
+            >
+
+            <p class="small-text">SEKRIT</p>
+
+            <h1>Enter the Password</h1>
+
+            <p class="password-description">
+                Enter our special date to continue...
+                <br>
+                yipeee ♡
+            </p>
+
+            <div class="password-dots" id="passwordDots">
+                <span class="password-dot"></span>
+                <span class="password-dot"></span>
+                <span class="password-dot"></span>
+                <span class="password-dot"></span>
+            </div>
+
+            <p class="password-hint">
+                Hint: The day we started talking ^_^
+            </p>
+
+            <div class="keypad">
+
+                <button type="button" class="key" onclick="pressNumber('1')">1</button>
+                <button type="button" class="key" onclick="pressNumber('2')">2</button>
+                <button type="button" class="key" onclick="pressNumber('3')">3</button>
+
+                <button type="button" class="key" onclick="pressNumber('4')">4</button>
+                <button type="button" class="key" onclick="pressNumber('5')">5</button>
+                <button type="button" class="key" onclick="pressNumber('6')">6</button>
+
+                <button type="button" class="key" onclick="pressNumber('7')">7</button>
+                <button type="button" class="key" onclick="pressNumber('8')">8</button>
+                <button type="button" class="key" onclick="pressNumber('9')">9</button>
+
+                <button type="button" class="key key-empty" disabled></button>
+
+                <button type="button" class="key" onclick="pressNumber('0')">0</button>
+
+                <button
+                    type="button"
+                    class="key delete-key"
+                    onclick="deleteNumber()"
+                    aria-label="Delete"
+                >
+                    X
+                </button>
+
+            </div>
+
+            <p id="passwordError" class="password-error"></p>
+
+            <p class="password-footer">
+                😺👽
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section id="opening" class="screen hidden">
+
+        <div class="background">
+            <span class="star star1">☆</span>
+            <span class="star star2">✧</span>
+            <span class="star star3">★</span>
+            <span class="star star4">͙͘͡★</span>
+            <span class="moon">⏾⋆.˚</span>
+        </div>
+
+        <span class="decor d1">♡</span>
+        <span class="decor d2">ᯓ✮</span>
+        <span class="decor d3">❀</span>
+        <span class="decor d4"></span>
+
+        <div class="opening-card">
+
+            <div class="top-decoration">♡</div>
+
+            <p class="small-text">🐱👽</p>
+
+            <h1>HALUUUUUUU♡</h1>
+
+            <p class="question">
+                There's something I've been wanting to tell you...
+                <br>
+                Can I tell you something?
+            </p>
+
+            <div class="button-area" id="buttonArea">
+
+                <div class="choice yes-choice" id="yesChoice">
+
+                    <img
+                        src="cat-yes.webp"
+                        class="choice-sticker yes-sticker"
+                        id="yesSticker"
+                        alt="Kitten with pink flowers"
+                    >
+
+                    <button
+                        class="btn yes-btn"
+                        id="yesBtn"
+                        onclick="sayYes()"
+                    >
+                        YES ♡
+                    </button>
+
+                </div>
+
+                <div class="choice no-choice" id="noChoice">
+
+                    <img
+                        src="cat-no.webp"
+                        class="choice-sticker no-sticker"
+                        id="noSticker"
+                        alt="Sad kitten"
+                    >
+
+                    <button
+                        class="btn no-btn"
+                        id="noBtn"
+                        onclick="sayNo()"
+                    >
+                        NO
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="response" id="response"></p>
+
+            <p class="footer-text">
+                PSPSPSPSPSPSPSPSPSPSPSPSPS♡
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section id="main" class="screen hidden">
+
+        <div class="background">
+            <span class="star star1">✦</span>
+            <span class="star star2">✧</span>
+            <span class="star star3">✦</span>
+            <span class="star star4">✧</span>
+            <span class="moon">☾</span>
+        </div>
+
+        <span class="decor d1">♡</span>
+        <span class="decor d2">✿</span>
+        <span class="decor d3">✧</span>
+        <span class="decor d4">♥</span>
+
+        <button
+            class="music-btn"
+            id="musicBtn"
+            onclick="toggleMusic()"
+        >
+            ♫ MUSIC: OFF
+        </button>
+
+        <div class="main-content">
+
+            <img
+                src="cat-main.webp"
+                class="main-sticker"
+                alt="Cute kitten holding a pink heart"
+            >
+
+            <p class="small-text">YOU SAID YES!</p>
+
+            <h1 class="main-title">YAYYY! ♡</h1>
+
+            <p class="main-subtitle">
+                I have something special for you...
+            </p>
+
+            <div
+                class="envelope-container"
+                onclick="openLetter()"
+            >
+
+                <div class="envelope" id="envelope">
+
+                    <div class="letter">
+
+                        <div class="letter-content">
+
+                            <h2>Dear Starla ♡</h2>
+
+                            <p>
+                                Actually, I've been wanting to tell you this for
+                                quite some time na, and I don't really know how to
+                                start HAUGDKUAGBKDJQ.
+
+                                <br><br>
+
+                                Naalala ko nun nung una kitang nakita sa Medics,
+                                sayo agad ako napatingin tas hindi ko pa alam name mo nun kasi makakalimutin
+                                talaga ako sa pangalan pa lang nakadelete na agad sa utak ko, pero
+                                medyo nakilala na kita simula nung naging marcher ka, tinanong kita kay L nun
+                                kung sino vp tas tinuro ka sabi ko sa utak ko "sabi na eh" HAHAHAHAHAHA.
+                                Naalala mo ba nung ginugulo kita, especially nung naging marcher ka?
+                                Wala pa naman talaga akong anything na nararamdaman for you that time. I was
+                                just enjoying teasing you and pangungulit sayo sa formation.
+
+                                <br><br>
+
+                                Mga ilang training day siguro, parang may nagbago.
+                                Napaisip ako na mali to kasi junior kita, kaya I tried to
+                                distance myself a little and not make things complicated.
+                                Lagi kong sinasabi sa sarili ko na wala lang to.
+
+                                <br><br>
+
+                                Pero nung nagsimula na tayong magusap sa chat, doon ko
+                                mas naramdaman na hindi na talaga siya kabag
+                                lang HAHEWDJGIUAHJHA. May something na talaga akong
+                                nararamdaman for you, and the more na nakakausap kita,
+                                the more na I find myself getting interested in you.
+
+                                <br><br>
+
+                                You became someone I look forward to talking to.
+                                And ever since nagkagusto ako sayo, parang lagi na rin kitang
+                                napapanaginipan. Almost every day, na para bang lagi kitang
+                                naiisip huss huss huss. Naalala mo ba yung kwento ko na
+                                napanaginipan kita? Ayun yun, tapos sunod sunod na HAHAHA. And I
+                                think that's when I started realizing na this isn't just
+                                casual anymore. Kasi we talk almost every day, we update each
+                                other about random things. Hindi ko na rin kayang i-treat to
+                                as something casual lang. Ayoko rin na maiparating sayo na
+                                parang kinakausap lang kita for fun or dahil bored ako, because
+                                that's not how I see you. I genuinely look forward to talking
+                                to you, hearing about your day, and sharing random things about
+                                mine. I don't know where this will lead us, but I know na sincere
+                                yung feelings ko for you.
+
+                                <br><br>
+
+                                And there's another thing na mas lalo pang nagpainterest
+                                sakin sayo. Nung sinabi mong you like stars, ewan ko ba,
+                                parang ang cute lang kasi ever since, mahilig akong isama
+                                yung word na "star" sa mga usernames ko, sa websites, or kahit
+                                saan. Maybe because my name is Shiane, which reminds me of
+                                shining stars, pero funny enough, the moon has always been my fave.
+
+                                <br><br>
+
+                                You love the stars, while I love the moon. Parang ang random na
+                                coincidence, pero I find it special. May nababasa nga ako about
+                                red string theory, na two people are connected by an invisible
+                                thread, and no matter how different their paths are, somehow
+                                they'll find their way to each other. Hindi ko naman sinasabing
+                                that's what this is, pero ang cute lang isipin na someone who
+                                loves the stars came into the life of someone who loves the moon.
+
+                                <br><br>
+
+                                I've always been someone who looks at the moon, but you made me
+                                appreciate the stars a little more.
+
+                                <br><br>
+
+                                Also, I hope you don't misunderstand me kapag minsan hindi ako masyadong lumalapit 
+                                or parang umiiwas ako sayo. It's not because I'm losing interest or ayoko kang kausapin. 
+                                Actually, may times lang na I hold myself back kasi minsan hindi ko rin alam kung paano 
+                                ako kikilos around you, especially knowing na junior kita. And aside from that, ayoko 
+                                rin na mapahamak ka or magkaroon ka ng problema because of me, especially since we're 
+                                both in ROTC and I know na may responsibilities ka rin na kailangan mong isipin. I don't 
+                                want my actions to affect you in any way or put you in an uncomfortable situation. Kaya 
+                                minsan, I choose to be more careful with how I approach you, even if that means keeping a 
+                                little distance. Sometimes, I overthink things din, kaya instead na lumapit ako, I end up 
+                                holding myself back. But please know na it doesn't mean na nagbago yung nararamdaman ko or 
+                                nawawalan ako ng interest sayo. I'm just trying to be mindful of the situation because I 
+                                genuinely care about you.
+
+                                <br><br>
+
+                                I hope you don't overthink that part or think na may nagawa
+                                kang mali. You don't have to change the way you act around me
+                                just because of this confession. I still want us to be
+                                comfortable with each other, and I don't want you to feel
+                                like you have to be careful with every little thing you do or say.
+
+                                <br><br>
+
+                                I'm not saying this because I'm expecting you to feel the same
+                                way. I just don't want to keep this to myself anymore. I wanted
+                                to be honest about what I feel rather than keep pretending na
+                                wala lang.
+
+                                <br><br>
+
+                                I don't know what will happen after this, and I'm not
+                                asking you to figure out your feelings right away. You don't
+                                owe me an answer just because I opened up about mine. Take
+                                your time, and please don't feel pressured to respond.
+                                Whatever you feel, I'll respect that. I just
+                                hope this won't make things awkward between us because I
+                                genuinely enjoy having you around.
+
+                                <br><br>
+
+                                I just want you to know na I genuinely like you, and I'm not
+                                here just because of a passing feeling or because I have
+                                nothing better to do. I want to get to know you more, at
+                                your own pace, without rushing anything.
+
+                                <br><br>
+
+                                I guess there are just things I've been wanting to say,
+                                and this is me finally finding the courage to tell you.
+                                I'm really glad I got to know you ⭐ 🌙
+
+                            </p>
+
+                            <p class="letter-signature">
+                                Sincerely,
+                                <br>
+                                Luna
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="envelope-front"></div>
+
+                    <div class="envelope-heart">♥</div>
+
+                </div>
+
+            </div>
+
+            <p class="instruction" id="instruction">
+                lunarstar
+            </p>
+
+        </div>
+
+    </section>
+
+    <audio id="bgMusic" loop>
+        <source src="hart.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
